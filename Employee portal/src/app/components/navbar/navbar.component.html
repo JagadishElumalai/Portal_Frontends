@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <div class="logo">
+        <span>Employee Portal</span>
+      </div>
+      <div class="nav-links">
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/profile" routerLinkActive="active">Profile</a>
+        <a routerLink="/leave" routerLinkActive="active">Leave</a>
+        <a routerLink="/payslip" routerLinkActive="active">Payslip</a>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="user-info" *ngIf="currentUser">
+        <span class="user-name">{{ currentUser.name }}</span>
+        <div class="user-avatar">
+          {{ currentUser.name | slice:0:1 }}
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>

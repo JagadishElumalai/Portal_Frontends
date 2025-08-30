@@ -1,0 +1,124 @@
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">Leave Management</h1>
+    <button class="btn" (click)="showRequestForm = !showRequestForm">
+      {{ showRequestForm ? 'Cancel' : 'Request Leave' }}
+    </button>
+  </div>
+
+  <div class="grid grid-3 mb-4">
+    <div class="card leave-stat">
+      <h3>Total Leave Balance</h3>
+      <p class="stat-value">{{ totalLeave }} days</p>
+    </div>
+    <div class="card leave-stat">
+      <h3>Used This Year</h3>
+      <p class="stat-value">{{ usedLeave }} days</p>
+    </div>
+    <div class="card leave-stat">
+      <h3>Remaining</h3>
+      <p class="stat-value">{{ remainingLeave }} days</p>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="showRequestForm">
+    <h3 class="mb-3">Request New Leave</h3>
+    <form (ngSubmit)="submitLeaveRequest()" class="leave-form">
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label class="form-label">Leave Type</label>
+          <select class="form-control" [(ngModel)]="newRequest.type" name="type" required>
+            <option value="">Select leave type</option>
+            <option value="vacation">Vacation</option>
+            <option value="sick">Sick Leave</option>
+            <option value="personal">Personal</option>
+            <option value="emergency">Emergency</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Days Requested</label>
+          <input type="number" class="form-control" [(ngModel)]="newRequest.days" name="days" min="1" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Start Date</label>
+          <input type="date" class="form-control" [(ngModel)]="newRequest.startDate" name="startDate" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">End Date</label>
+          <input type="date" class="form-control" [(ngModel)]="newRequest.endDate" name="endDate" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Reason</label>
+        <textarea class="form-control" [(ngModel)]="newRequest.reason" name="reason" rows="3" placeholder="Enter reason for leave"></textarea>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn">Submit Request</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelRequest()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="table-header">
+      <h3>Leave History</h3>
+      <div class="table-filters">
+        <select class="form-control filter-select" [(ngModel)]="filterStatus" (ngModelChange)="applyFilters()">
+          <option value="">All Status</option>
+          <option value="approved">Approved</option>
+          <option value="pending">Pending</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        
+        <select class="form-control filter-select" [(ngModel)]="filterType" (ngModelChange)="applyFilters()">
+          <option value="">All Types</option>
+          <option value="vacation">Vacation</option>
+          <option value="sick">Sick Leave</option>
+          <option value="personal">Personal</option>
+          <option value="emergency">Emergency</option>
+        </select>
+        
+        <select class="form-control filter-select" [(ngModel)]="sortBy" (ngModelChange)="applySort()">
+          <option value="date">Sort by Date</option>
+          <option value="type">Sort by Type</option>
+          <option value="status">Sort by Status</option>
+          <option value="days">Sort by Days</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Days</th>
+            <th>Status</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let leave of filteredLeaveHistory">
+            <td>{{ leave.type | titlecase }}</td>
+            <td>{{ leave.startDate | date:'shortDate' }}</td>
+            <td>{{ leave.endDate | date:'shortDate' }}</td>
+            <td>{{ leave.days }}</td>
+            <td>
+              <span class="status-badge" [class]="'status-' + leave.status.toLowerCase()">
+                {{ leave.status }}
+              </span>
+            </td>
+            <td>{{ leave.reason }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,184 @@
+.payslip-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.payslip-display {
+  background: white;
+  border: 1px solid #edebe9;
+  padding: 32px;
+  margin: 24px 0;
+}
+
+.payslip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #0078d4;
+}
+
+.company-info h2 {
+  color: #0078d4;
+  margin-bottom: 8px;
+}
+
+.company-info p {
+  color: #605e5c;
+  margin-bottom: 4px;
+}
+
+.payslip-title {
+  text-align: right;
+}
+
+.payslip-title h3 {
+  color: #323130;
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.employee-details {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.employee-details p {
+  margin-bottom: 8px;
+  color: #323130;
+}
+
+.payslip-breakdown {
+  margin-bottom: 24px;
+}
+
+.earnings,
+.deductions {
+  background: #fafafa;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.earnings h4,
+.deductions h4 {
+  color: #323130;
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pay-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #edebe9;
+}
+
+.pay-item:last-of-type {
+  border-bottom: none;
+}
+
+.pay-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  margin-top: 12px;
+  border-top: 2px solid #323130;
+  font-size: 16px;
+}
+
+.net-pay {
+  background: #0078d4;
+  color: white;
+  padding: 24px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.net-pay-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #edebe9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  background: #f8f9fa;
+  border-color: #0078d4;
+}
+
+.history-item.selected {
+  background: #deecf9;
+  border-color: #0078d4;
+}
+
+.history-content h4 {
+  margin-bottom: 4px;
+  color: #323130;
+}
+
+@media (max-width: 768px) {
+  .payslip-actions {
+    flex-direction: column;
+  }
+  
+  .payslip-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .payslip-title {
+    text-align: left;
+  }
+  
+  .selector-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .net-pay-amount {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media print {
+  .payslip-actions,
+  .payslip-selector,
+  .payslip-history {
+    display: none !important;
+  }
+  
+  .payslip-display {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+}

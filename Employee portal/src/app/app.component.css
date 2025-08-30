@@ -1,0 +1,13 @@
+.main-content {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.main-content.with-navbar {
+  padding-top: 64px;
+}
+
+:host {
+  display: block;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

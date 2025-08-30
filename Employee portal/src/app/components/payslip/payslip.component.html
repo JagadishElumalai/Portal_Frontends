@@ -1,0 +1,120 @@
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">Payslip</h1>
+    <div class="payslip-actions">
+      <button class="btn btn-secondary" (click)="downloadPDF()" [disabled]="!selectedPayslip">
+        📄 Download PDF
+      </button>
+      <button class="btn btn-secondary" (click)="printPayslip()" [disabled]="!selectedPayslip">
+        🖨️ Print
+      </button>
+      <button class="btn btn-secondary" (click)="emailPayslip()" [disabled]="!selectedPayslip">
+        📧 Email
+      </button>
+    </div>
+  </div>
+
+  <div class="card payslip-selector">
+    <h3 class="mb-3">Select Payslip Period</h3>
+    <div class="selector-grid">
+      <div class="form-group">
+        <label class="form-label">Month</label>
+        <select class="form-control" [(ngModel)]="selectedMonth" (ngModelChange)="loadPayslip()">
+          <option value="">Select Month</option>
+          <option *ngFor="let month of months" [value]="month.value">{{ month.label }}</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Year</label>
+        <select class="form-control" [(ngModel)]="selectedYear" (ngModelChange)="loadPayslip()">
+          <option value="">Select Year</option>
+          <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card payslip-display" *ngIf="selectedPayslip">
+    <div class="payslip-header">
+      <div class="company-info">
+        <h2>OvII Technologies Pvt. Ltd.</h2>
+        <p>123 Business District, Tech City, TC 12345</p>
+        <p>Email: hr&#64;ovii.com | Phone: +1-555-0100</p>
+      </div>
+      <div class="payslip-title">
+        <h3>PAYSLIP</h3>
+        <p>{{ selectedMonth }}/{{ selectedYear }}</p>
+      </div>
+    </div>
+
+    <div class="employee-details">
+      <div class="grid grid-2">
+        <div>
+          <p><strong>Employee Name:</strong> {{ currentUser?.name }}</p>
+          <p><strong>Employee ID:</strong> {{ currentUser?.employeeId }}</p>
+          <p><strong>Department:</strong> {{ currentUser?.department }}</p>
+        </div>
+        <div>
+          <p><strong>Position:</strong> {{ currentUser?.position }}</p>
+          <p><strong>Bank Account:</strong> ****-****-****-1234</p>
+          <p><strong>Pay Period:</strong> {{ getPayPeriod() }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="payslip-breakdown">
+      <div class="grid grid-2">
+        <div class="earnings">
+          <h4>Earnings</h4>
+          <div class="pay-item" *ngFor="let earning of selectedPayslip.earnings">
+            <span>{{ earning.description }}</span>
+            <span>${{ earning.amount | number:'1.2-2' }}</span>
+          </div>
+          <div class="pay-total">
+            <span><strong>Total Earnings</strong></span>
+            <span><strong>${{ getTotalEarnings() | number:'1.2-2' }}</strong></span>
+          </div>
+        </div>
+
+        <div class="deductions">
+          <h4>Deductions</h4>
+          <div class="pay-item" *ngFor="let deduction of selectedPayslip.deductions">
+            <span>{{ deduction.description }}</span>
+            <span>${{ deduction.amount | number:'1.2-2' }}</span>
+          </div>
+          <div class="pay-total">
+            <span><strong>Total Deductions</strong></span>
+            <span><strong>${{ getTotalDeductions() | number:'1.2-2' }}</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="net-pay">
+      <div class="net-pay-amount">
+        <span>Net Pay:</span>
+        <span>${{ getNetPay() | number:'1.2-2' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card payslip-history">
+    <h3 class="mb-3">Payslip History</h3>
+    <div class="history-list">
+      <div 
+        class="history-item" 
+        *ngFor="let payslip of payslipHistory"
+        (click)="selectPayslip(payslip)"
+        [class.selected]="selectedPayslip?.id === payslip.id">
+        <div class="history-content">
+          <h4>{{ payslip.month }}/{{ payslip.year }}</h4>
+          <p class="text-muted">Net Pay: ${{ payslip.netPay | number:'1.2-2' }}</p>
+        </div>
+        <div class="history-status">
+          <span class="status-badge status-approved">Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

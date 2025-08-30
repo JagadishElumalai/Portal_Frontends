@@ -1,0 +1,106 @@
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">Profile</h1>
+    <button class="btn" (click)="editMode = !editMode">
+      {{ editMode ? 'Cancel' : 'Edit Profile' }}
+    </button>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card profile-info">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          {{ currentUser?.name | slice:0:1 }}
+        </div>
+        <div class="profile-basic">
+          <h2>{{ currentUser?.name }}</h2>
+          <p class="text-muted">{{ currentUser?.position }}</p>
+          <p class="text-muted">{{ currentUser?.department }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card profile-stats">
+      <h3 class="mb-3">Employee Statistics</h3>
+      <div class="stat-row">
+        <span>Employee ID:</span>
+        <span>{{ currentUser?.employeeId }}</span>
+      </div>
+      <div class="stat-row">
+        <span>Years of Service:</span>
+        <span>3.2 years</span>
+      </div>
+      <div class="stat-row">
+        <span>Total Leave Taken:</span>
+        <span>8 days</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card profile-details">
+    <h3 class="mb-3">Personal Information</h3>
+    
+    <form *ngIf="!editMode" class="profile-form">
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" [value]="currentUser?.name" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" [value]="currentUser?.email" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Department</label>
+          <input type="text" class="form-control" [value]="currentUser?.department" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Position</label>
+          <input type="text" class="form-control" [value]="currentUser?.position" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" value="+1-555-0123" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input type="text" class="form-control" value="123 Main St, City, State" readonly>
+        </div>
+      </div>
+    </form>
+    
+    <form *ngIf="editMode" (ngSubmit)="saveProfile()" class="profile-form">
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" [(ngModel)]="profileData.name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" [(ngModel)]="profileData.email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" [(ngModel)]="profileData.phone" name="phone">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input type="text" class="form-control" [(ngModel)]="profileData.address" name="address">
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn">Save Changes</button>
+        <button type="button" class="btn btn-secondary" (click)="editMode = false">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
